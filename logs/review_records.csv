@@ -1,0 +1,2 @@
+case_id,ai_root_cause,human_decision,final_root_cause,review_comment,timestamp
+TEST_CASE_999,AI identified wrong gateway.,Accepted,AI identified wrong gateway.,Confirmed via show run,2026-08-17 10:16:34

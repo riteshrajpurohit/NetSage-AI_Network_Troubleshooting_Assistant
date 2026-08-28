@@ -1,0 +1,88 @@
+======================================================================
+NETSAGE AI — DETERMINISTIC RULE CHECKER ENGINE TEST OUTPUT
+======================================================================
+
+[TEST CASE 1: CASE001 - VLAN Assignment Check]
+Input: Switchport Fa0/1 assigned to VLAN 10 (SALES), expected VLAN 30.
+Rule Checker Result:
+{
+  "duplicate_ip": false,
+  "wrong_mask": false,
+  "gateway_mismatch": false,
+  "interface_down": false,
+  "missing_vlan": false,
+  "missing_route": false,
+  "overall_status": "VLAN / Switchport mismatch detected",
+  "details": [
+    "Switchport Access Mode VLAN is set to 10 while topology expects VLAN 30."
+  ]
+}
+
+----------------------------------------------------------------------
+[TEST CASE 2: CASE006 - Default Gateway Mismatch Check]
+Input: Host IP: 192.168.1.50/24, Host GW: 192.168.1.254, Router Gi0/0: 192.168.1.1/24
+Rule Checker Result:
+{
+  "duplicate_ip": false,
+  "wrong_mask": false,
+  "gateway_mismatch": true,
+  "interface_down": false,
+  "missing_vlan": false,
+  "missing_route": false,
+  "overall_status": "Potential gateway mismatch",
+  "details": [
+    "Host default gateway 192.168.1.254 does not match Router interface IP 192.168.1.1 on the same segment."
+  ]
+}
+
+----------------------------------------------------------------------
+[TEST CASE 3: CASE008 - Interface Administratively Down Check]
+Input: Router Gi0/0 status: 'administratively down', line protocol: 'down'
+Rule Checker Result:
+{
+  "duplicate_ip": false,
+  "wrong_mask": false,
+  "gateway_mismatch": false,
+  "interface_down": true,
+  "missing_vlan": false,
+  "missing_route": false,
+  "overall_status": "Interface shutdown or line protocol down detected",
+  "details": [
+    "Interface GigabitEthernet0/0 is administratively down (shutdown)."
+  ]
+}
+
+----------------------------------------------------------------------
+[TEST CASE 4: CASE019 - Missing Route Check]
+Input: Target destination 10.1.2.0/24 missing in 'show ip route'
+Rule Checker Result:
+{
+  "duplicate_ip": false,
+  "wrong_mask": false,
+  "gateway_mismatch": false,
+  "interface_down": false,
+  "missing_vlan": false,
+  "missing_route": true,
+  "overall_status": "Missing route in routing table",
+  "details": [
+    "No active route found for destination subnet 10.1.2.0/24 in routing table."
+  ]
+}
+
+----------------------------------------------------------------------
+[TEST CASE 5: CASE023 - Duplicate IP Address Check]
+Input: Log message '%IP-4-DUPADDR: Duplicate address 10.0.0.1 on GigabitEthernet0/1'
+Rule Checker Result:
+{
+  "duplicate_ip": true,
+  "wrong_mask": false,
+  "gateway_mismatch": false,
+  "interface_down": false,
+  "missing_vlan": false,
+  "missing_route": false,
+  "overall_status": "Duplicate IP address detected",
+  "details": [
+    "Duplicate IP address conflict detected for 10.0.0.1 across interfaces."
+  ]
+}
+======================================================================
